@@ -20,7 +20,8 @@ Each `plate_<n>.gcode` header carries the real numbers:
 header is reported as **missing**, never as zero. 28 plates took about 4 minutes.
 
 The G-code layer marker is `; Z_HEIGHT: <z>` (not `;Z:`). Use it to verify pauses and to check
-per-layer coverage.
+per-layer coverage. `; FEATURE: <name>` marks each line type: use it to prove that a brim or
+support is really there (or not), because an "auto" setting may add nothing.
 
 ## Traps
 

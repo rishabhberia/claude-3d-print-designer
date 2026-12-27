@@ -58,7 +58,8 @@ is code, so a design change is one edit in `params.py` and a rebuild.
 ## The workflow
 
 1. **Brief.** What it does, where it sits, what it holds or fixes to, colours, hardware the
-   user already owns, which nozzle(s) they have.
+   user already owns, which nozzle(s) they have, and **when they need it finished**. With a
+   deadline, slice time options early and leave at least 15 min to cool the bed and clean up.
 2. **Measure.** Send the measurement list, then show the readings back as a table with the
    sum checks each one passes, and ask about every mismatch, even 0.5 mm. Photos on a 10 mm cutting mat are fine for
    outlines, not for sizes (paper sheets read ~5 % off). Anything asymmetric gets a
@@ -72,7 +73,8 @@ is code, so a design change is one edit in `params.py` and a rebuild.
 6. **Plates.** Write the Bambu multi-plate project from code:
    [references/bambu-3mf.md](references/bambu-3mf.md). Slice it from the command line for
    real time and grams: [references/bambu-cli.md](references/bambu-cli.md). Open it in
-   Bambu Studio for the user.
+   Bambu Studio for the user. Give each new version a new file name and tell the user which
+   window to use, because older projects may still be open.
 7. **3D web page.** Build and publish the interactive model + "Build it step by step" guide:
    [references/web-viewer.md](references/web-viewer.md).
 8. **Hand over.** Tell the user, per plate: nozzle, filament colour, time, grams, any pause

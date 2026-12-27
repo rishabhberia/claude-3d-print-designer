@@ -69,6 +69,24 @@ them with the user's own results as they come in and note the date.
 - Long parts: split into corner Ls plus infills with tongue/mortise joints and screwed straps,
   keeping joints out of load paths.
 
+## Flat line art and other thin flat parts
+
+A line-art part about 230 mm across, with 1.5 to 2.2 mm lines, clumped on the nozzle. The cause
+was not confirmed, but the slice had no brim and 40 % of the bed contact was in lines under
+2.3 mm. The version with the rules below showed no lifted lines in a photo of its first layer.
+Its finished result was not known when this was written.
+
+- **Force the brim:** `brim_type` = `outer_and_inner`, 3 to 4 mm wide. `auto_brim` can add
+  nothing, so confirm `; FEATURE: Brim` in the G-code.
+- Make lines at least 2.2 mm wide. Check the thinnest joint, including the joins between script
+  letters. Close pinholes.
+- Keep the first layer slow (30 mm/s). Slow the walls and travel, and set
+  `reduce_crossing_wall` = 1.
+- Put a second part, such as a base, on its own plate, so one failure can't spoil both.
+- If the thickness changes, resize the slot it plugs into. Print both parts from the same
+  project version.
+- Tell the user that the brim makes the first layer look much bolder than the finished part.
+
 ## Filament and time (from real slices)
 
 | Change | Filament | Time |
@@ -79,6 +97,20 @@ them with the user's own results as they come in and note the date.
 
 - **The slicer profile is the big lever.** A light profile (3 walls, 5 top / 4 bottom, 12 %
   gyroid) is a good default for hidden structure.
+- **For flat line art, thickness is the main time lever.** The same part, total time:
+
+  | Thickness | Layer | Outer / inner wall, travel (mm/s) | Brim | Time |
+  |---|---|---|---|---|
+  | 6 mm | 0.20 | 100 / 150, 300 | 4 mm | 3 h 10 min |
+  | 6 mm | 0.25 | 100 / 150, 300 | 4 mm | 2 h 46 min |
+  | 4 mm | 0.20 | 100 / 150, 300 | 4 mm | 2 h 21 min |
+  | 4 mm | 0.25 | 100 / 150, 300 | 4 mm | 2 h 8 min |
+  | 3.92 mm | 0.28 | 100 / 150, 300 | 4 mm | 1 h 58 min |
+  | 3.08 mm | 0.28 | 100 / 150, 300 | 4 mm | 1 h 44 min |
+  | 2.8 mm | 0.28 | 150 / 150, 400 | 3 mm | 1 h 34 min |
+
+  Faster walls and travel alone saved only 4 to 6 min. The slow first layer with its brim took
+  about 30 min. Keep it slow, because it holds the thin lines down.
 - Netting thin plates saves almost nothing (every window gets its own perimeters). If a hidden
   face carries nothing, leave it open.
 - Tall thin walls print solid: thin walls and ribs (1.6 mm) and thicken only at fixings.
